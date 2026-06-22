@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>인생아구찜 — 가맹개설 프로세스</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #16335a;
+    --navy-dark: #0f2440;
+    --red: #c8202d;
+    --red-dark: #a01825;
+    --bg: #ffffff;
+    --card-border: #e3e6eb;
+    --card-border-strong: #d0d4dc;
+    --text: #1a1a1a;
+    --text-muted: #5a6470;
+    --text-light: #8a929c;
+
+    --gate-bg: #fdf2f3;
+    --gate-border: #c8202d;
+    --gate-text: #a01825;
+
+    --learn-bg: #fff8e8;
+    --learn-border: #e8a838;
+    --learn-text: #a85a00;
+
+    --branch-bg: #f5f0fb;
+    --branch-border: #7a4ac8;
+    --branch-text: #5a3aa0;
+
+    --auto-bg: #f3f5f8;
+    --auto-border: #b8c2cf;
+    --auto-text: #4a5566;
+
+    --owner-bg: #fff8e8;
+    --owner-border: #e8a838;
+    --owner-text: #a85a00;
+
+    --hq-bg: #effaf1;
+    --hq-border: #2a7a3a;
+    --hq-text: #1f5a2a;
+
+    --handoff-bg: #f5f0fb;
+    --handoff-border: #7a4ac8;
+    --handoff-text: #5a3aa0;
+
+    --parallel-bg: #effaf1;
+    --parallel-border: #2a7a3a;
+    --parallel-text: #1f5a2a;
+
+    --skill-bg: #eef4fa;
+    --skill-border: #4a72b8;
+    --skill-text: #2e5599;
+
+    --spirit-bg: #f5f0fb;
+    --spirit-border: #7a4ac8;
+    --spirit-text: #5a3aa0;
+  }
+
+  html, body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss03';
+  }
+
+  .canvas {
+    width: 2000px;
+    padding: 60px 60px 50px 60px;
+    background: var(--bg);
+    margin: 0 auto;
+  }
+
+  /* ===== HEADER ===== */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 50px; }
+  .title-block .title { font-size: 38px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.15; }
+  .title-block .subtitle { margin-top: 10px; font-size: 16px; font-weight: 500; color: var(--red); letter-spacing: -0.005em; }
+  .title-block .subtitle .divider { color: var(--card-border-strong); margin: 0 8px; font-weight: 300; }
+  .legend { display: flex; gap: 8px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .legend-tag { font-size: 11.5px; font-weight: 700; padding: 4px 12px; border-radius: 20px; border: 1.5px solid; letter-spacing: 0.01em; }
+  .legend-tag.normal   { color: var(--navy); border-color: var(--navy); background: #f4f7fb; }
+  .legend-tag.gate     { color: var(--gate-text); border-color: var(--gate-border); background: var(--gate-bg); }
+  .legend-tag.dday     { color: var(--red-dark); border-color: var(--red); background: var(--gate-bg); }
+
+  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .header-note {
+    background: #f4f7fb; border: 1.5px solid var(--navy); color: var(--navy);
+    padding: 8px 18px; font-size: 13px; font-weight: 600; border-radius: 24px;
+    max-width: 620px; text-align: right;
+  }
+  .header-note.emphasis { background: var(--gate-bg); border-color: var(--gate-border); color: var(--red-dark); }
+  .header-note strong { font-weight: 800; }
+
+  .interactive-hint {
+    margin-top: 6px; background: #fff8e8; border: 1.5px solid #e8a838;
+    color: #a85a00; padding: 6px 14px; font-size: 12px; font-weight: 700;
+    border-radius: 20px; max-width: 620px; text-align: right;
+  }
+
+  /* ===== TIMELINE ===== */
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin-bottom: 36px; padding: 0 35px; }
+  .timeline::before { content: ''; position: absolute; top: 36px; left: 10%; right: 10%; height: 3px; background: var(--navy); z-index: 0; }
+  .tl-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+  .tl-circle {
+    width: 72px; height: 72px; border-radius: 50%; background: var(--navy); color: #fff;
+    font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(22, 51, 90, 0.18);
+  }
+  .tl-circle.final { background: var(--red); box-shadow: 0 4px 12px rgba(200, 32, 45, 0.25); }
+  .tl-label { margin-top: 16px; font-size: 18px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
+  .tl-sublabel { margin-top: 6px; font-size: 12.5px; font-weight: 500; color: var(--text-muted); text-align: center; line-height: 1.45; max-width: 250px; }
+  .tl-duration {
+    margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--red); background: #fff;
+    border: 1.2px solid var(--red); border-radius: 12px; padding: 2px 10px; letter-spacing: 0.02em;
+  }
+
+  /* ===== COLUMNS ===== */
+  .columns { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .col-header {
+    background: var(--navy); color: #fff; text-align: center; padding: 16px 10px;
+    font-size: 15.5px; font-weight: 700; letter-spacing: -0.005em; border-radius: 4px; margin-bottom: 16px; line-height: 1.3;
+  }
+  .col-header .col-desc { display: block; margin-top: 4px; font-size: 11px; font-weight: 400; color: #b8c4d6; line-height: 1.4; }
+  .col { display: flex; flex-direction: column; gap: 14px; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: #fff; border: 1.5px solid var(--card-border); border-radius: 6px;
+    padding: 15px 14px 26px 14px; position: relative; min-height: 290px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(22, 51, 90, 0.12); }
+  .card.gate { background: var(--gate-bg); border-color: var(--gate-border); border-width: 2px; }
+  .card.dday { background: var(--gate-bg); border-color: var(--gate-border); border-width: 2.5px; }
+
+  .card-click-icon {
+    position: absolute; bottom: 10px; right: 12px; font-size: 10px;
+    color: var(--text-light); font-weight: 600; letter-spacing: 0.02em;
+    opacity: 0.6; transition: opacity 0.15s ease;
+  }
+  .card:hover .card-click-icon { opacity: 1; color: var(--red); }
+
+  .card-tag-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
+  .card-num { background: var(--red); color: #fff; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 3px; letter-spacing: 0.02em; }
+  .card-badges { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .card-badge { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 12px; border: 1.2px solid; letter-spacing: 0.01em; background: #fff; white-space: nowrap; }
+  .card-badge.gate    { color: var(--gate-text);  border-color: var(--gate-border); }
+  .card-badge.dday    { color: var(--red-dark);   border-color: var(--red); }
+  .card-badge.insight { color: var(--navy);       border-color: var(--navy); }
+  .card-badge.actor   { color: var(--text-muted); border-color: var(--card-border-strong); }
+
+  .card-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 11px; letter-spacing: -0.01em; padding-bottom: 10px; border-bottom: 1px solid var(--card-border); line-height: 1.3; }
+  .field { margin-bottom: 9px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-label { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .field-label .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); display: inline-block; }
+  .field-content { font-size: 11.5px; font-weight: 400; color: var(--text-muted); line-height: 1.55; letter-spacing: -0.005em; padding-left: 11px; }
+  .field-content .em { color: var(--text); font-weight: 600; }
+  .field-content .hl { color: var(--red); font-weight: 600; }
+
+  /* ===== FOOTER ===== */
+  .footer { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .footer-box { border: 1.5px solid var(--navy); border-radius: 30px; padding: 14px 38px; font-size: 15px; font-weight: 600; color: var(--navy); background: #fff; }
+  .footer-box .accent { color: var(--red); font-weight: 800; margin: 0 4px; }
+  .footer-note { font-size: 12.5px; color: var(--text-light); font-weight: 500; text-align: center; max-width: 1600px; line-height: 1.6; }
+  .footer-note strong { color: var(--text-muted); font-weight: 700; }
+
+  .bos-watermark { margin-top: 26px; padding-top: 16px; width: 100%; max-width: 1600px; text-align: center; border-top: 1px solid #ebeef3; display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .bos-watermark .bos-mark { font-size: 13px; font-weight: 800; color: var(--navy); letter-spacing: 0.05em; }
+  .bos-watermark .bos-mark sup { font-size: 8px; vertical-align: super; margin-left: 1px; font-weight: 600; letter-spacing: 0; }
+  .bos-watermark .bos-sep { color: var(--card-border-strong); font-size: 12px; font-weight: 300; }
+  .bos-watermark .bos-name { font-size: 10.5px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.22em; }
+
+  /* ===== MODAL SYSTEM ===== */
+  .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 36, 64, 0.55); backdrop-filter: blur(4px); z-index: 1000; align-items: flex-start; justify-content: center; padding: 60px 20px; overflow-y: auto; }
+  .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal { background: #fff; width: 100%; max-width: 860px; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); animation: slideUp 0.25s ease; margin-bottom: 60px; }
+  .modal-header { background: var(--navy); color: #fff; padding: 22px 28px; border-radius: 10px 10px 0 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .modal-header-info { flex: 1; }
+  .modal-stage-tag { display: inline-block; background: var(--red); color: #fff; font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 3px; margin-bottom: 8px; letter-spacing: 0.02em; }
+  .modal-title { font-size: 24px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.25; }
+  .modal-subtitle { margin-top: 6px; font-size: 13px; font-weight: 500; color: #b8c4d6; letter-spacing: -0.005em; }
+  .modal-close { background: rgba(255, 255, 255, 0.15); border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s ease; flex-shrink: 0; }
+  .modal-close:hover { background: rgba(255, 255, 255, 0.3); }
+  .modal-body { padding: 28px 28px 32px 28px; }
+  .modal-criteria { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; padding: 16px; background: #f8fafc; border: 1px solid var(--card-border); border-radius: 8px; }
+  .modal-criterion-label { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 4px; letter-spacing: 0.02em; }
+  .modal-criterion-label .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); display: inline-block; }
+  .modal-criterion-content { font-size: 12.5px; color: var(--text-muted); line-height: 1.5; padding-left: 12px; }
+  .modal-section { margin-bottom: 26px; }
+  .modal-section:last-child { margin-bottom: 0; }
+  .modal-section-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 12px; letter-spacing: -0.01em; padding-bottom: 8px; border-bottom: 2px solid var(--card-border); display: flex; align-items: center; gap: 8px; }
+  .modal-section-title .icon { color: var(--red); font-size: 14px; }
+  .modal-checklist { list-style: none; padding: 0; }
+  .modal-checklist-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; font-size: 13px; color: var(--text); line-height: 1.5; border-bottom: 1px solid #f0f2f5; }
+  .modal-checklist-item:last-child { border-bottom: 0; }
+  .modal-checklist-item::before { content: '☐'; color: var(--navy); font-weight: 700; flex-shrink: 0; font-size: 14px; }
+  .modal-checklist-item.sub { padding-left: 32px; font-size: 12.5px; color: var(--text-muted); }
+  .modal-checklist-item.sub::before { content: '·'; font-size: 16px; color: var(--text-light); }
+  .modal-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .modal-table th { background: var(--navy); color: #fff; padding: 10px 12px; text-align: left; font-weight: 700; font-size: 12px; letter-spacing: 0.01em; }
+  .modal-table td { padding: 10px 12px; border-bottom: 1px solid var(--card-border); color: var(--text); vertical-align: top; line-height: 1.45; }
+  .modal-table tr:last-child td { border-bottom: 0; }
+  .modal-table tr:nth-child(even) td { background: #f8fafc; }
+  .modal-table td.label { font-weight: 700; color: var(--navy); white-space: nowrap; width: 130px; }
+  .modal-note { padding: 12px 16px; background: #f8fafc; border-left: 4px solid var(--navy); border-radius: 4px; font-size: 13px; line-height: 1.6; color: var(--text); margin-top: 10px; }
+  .modal-note.warning { background: var(--gate-bg); border-left-color: var(--gate-border); color: var(--gate-text); }
+  .modal-note.tip { background: var(--learn-bg); border-left-color: var(--learn-border); color: var(--learn-text); }
+  .modal-note .label { font-weight: 700; margin-right: 4px; }
+  .modal-subheading { font-size: 13px; font-weight: 700; color: var(--navy); margin-top: 14px; margin-bottom: 8px; letter-spacing: -0.005em; }
+  .modal-subheading:first-child { margin-top: 0; }
+  .modal-bullets { list-style: none; padding-left: 0; }
+  .modal-bullets li { position: relative; padding-left: 18px; font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 6px; }
+  .modal-bullets li::before { content: '·'; position: absolute; left: 6px; top: -2px; font-size: 20px; color: var(--red); font-weight: 700; }
+  .modal-bullets li ul { list-style: none; padding-left: 0; margin-top: 4px; }
+  .modal-bullets li ul li { padding-left: 16px; font-size: 12.5px; color: var(--text-muted); margin-bottom: 3px; }
+  .modal-bullets li ul li::before { content: '–'; color: var(--text-light); font-size: 13px; top: 0; left: 4px; }
+  @media print { .modal-overlay { display: none !important; } }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div class="title-block">
+      <div class="title">인생아구찜 — 가맹개설 프로세스</div>
+      <div class="subtitle">
+        6단계 12 sub-step
+        <span class="divider">·</span> 리드 유입부터 매장 오픈까지 (인테리어 일정 포함)
+        <span class="divider">·</span> 담당: 개설팀 · 영업팀 · 사업팀 · 경영지원팀 · 인테리어팀
+      </div>
+      <div class="legend">
+        <span class="legend-tag normal">일반 단계</span>
+        <span class="legend-tag gate">분류·계약 게이트</span>
+        <span class="legend-tag dday">오픈 D-day</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-note emphasis"><strong>정보공개서·가맹계약서</strong> 제공 후 <strong>14일</strong> 경과해야 계약 가능 · 계약서 작성은 <strong>매주 월·목</strong>에만</div>
+      <div class="header-note">인테리어 소요 — <strong>배달 17일 / 홀 28일</strong> (주말 포함, 기물입고+준공청소)</div>
+      <div class="header-note">오픈 요일 고정 — <strong>배달형 월요일 / 홀형 목요일</strong> (홀: 월 발주→목 오픈 주간 사이클)</div>
+      <div class="interactive-hint">💡 각 카드를 클릭하면 세부 매뉴얼이 열립니다</div>
+    </div>
+  </div>
+
+  <!-- ===== TIMELINE ===== -->
+  <div class="timeline">
+    <div class="tl-node"><div class="tl-circle">1</div><div class="tl-label">유입</div><div class="tl-sublabel">채널별 리드를 받아 1차 상담으로 후보를 분류한다</div></div>
+    <div class="tl-node"><div class="tl-circle">2</div><div class="tl-label">상담</div><div class="tl-sublabel">대면 상담으로 사업성을 설명하고 법정문서·서류를 안내한다</div></div>
+    <div class="tl-node"><div class="tl-circle">3</div><div class="tl-label">입지</div><div class="tl-sublabel">부동산 매물을 확정하고 인테리어를 착공한다</div><div class="tl-duration">배달 17일 / 홀 28일</div></div>
+    <div class="tl-node"><div class="tl-circle">4</div><div class="tl-label">계약</div><div class="tl-sublabel">14일 경과 확인 후 가맹계약을 체결한다</div></div>
+    <div class="tl-node"><div class="tl-circle">5</div><div class="tl-label">준비</div><div class="tl-sublabel">가맹교육과 거래처·플랫폼 셋팅을 완료한다</div></div>
+    <div class="tl-node"><div class="tl-circle final">6</div><div class="tl-label">오픈</div><div class="tl-sublabel">고정 요일에 맞춰 오픈하고 동선을 잡는다</div></div>
+  </div>
+
+  <!-- ===== COLUMNS ===== -->
+  <div class="columns">
+
+    <!-- ===== STAGE 1 유입 ===== -->
+    <div class="col">
+      <div class="col-header">01 유입<span class="col-desc">리드 유입 · 1차 상담 분류</span></div>
+
+      <div class="card" data-modal="modal-1-1">
+        <div class="card-tag-row"><span class="card-num">1-1</span><span class="card-badges"><span class="card-badge actor">개설팀</span></span></div>
+        <div class="card-title">채널별 리드 유입 &amp; 성과 분석</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">다채널에서 창업 상담 리드를 확보하고 <span class="em">채널별 효율</span>을 측정해 예산을 배분</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">홈페이지·대표전화·광고 채널로 상담 문의 발생</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">7개 채널 유입 수집 → 채널별 리드 분석 → 5점 유입·대면상담 건수 취합</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content">채널별 성과 분석 완료 + <span class="hl">예산 증감액 설정</span></div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+
+      <div class="card gate" data-modal="modal-1-2">
+        <div class="card-tag-row"><span class="card-num">1-2</span><span class="card-badges"><span class="card-badge gate">분류 게이트</span><span class="card-badge actor">개설팀</span></span></div>
+        <div class="card-title">1차 유선상담 · 1/3/5점 분류</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">상담 의향·적격도를 점수화해 <span class="em">진행 후보와 보류 후보를 분리</span></div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">유입된 리드에 1차 유선 연결</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">개설 가능지역 상담 → 인근 양도양수 매장 소개 → 1/3/5점 분류</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content">점수 분류 완료 · <span class="hl">3점 이상은 3개월 후 재접촉</span> 등록</div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+    </div>
+
+    <!-- ===== STAGE 2 상담 ===== -->
+    <div class="col">
+      <div class="col-header">02 상담<span class="col-desc">본사 대면 상담 · 서류 준비</span></div>
+
+      <div class="card" data-modal="modal-2-1">
+        <div class="card-tag-row"><span class="card-num">2-1</span><span class="card-badges"><span class="card-badge insight">14일 기산</span><span class="card-badge insight">시공 분기</span><span class="card-badge actor">개설팀</span></span></div>
+        <div class="card-title">본사 대면 상담 &amp; 법정문서 제공</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">사업성·비용·입지 기준을 설명하고 <span class="em">법정 문서를 제공</span>해 14일 숙려기간을 개시</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">유선상담 통과 후보의 본사 방문</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">브로셔·순수익·상권·가맹비 설명 → 법정문서 제공 → <span class="hl">시공 방식(자체/본사) 결정</span></div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content">법정 3종 문서 제공 완료 · <span class="hl">제공일 = 14일 기산 시작</span></div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+
+      <div class="card" data-modal="modal-2-2">
+        <div class="card-tag-row"><span class="card-num">2-2</span><span class="card-badges"><span class="card-badge actor">점주</span></span></div>
+        <div class="card-title">인허가 서류 준비 (계약 전)</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">계약 전 가능한 <span class="em">위생교육·보건증·계좌</span>를 사전 확보</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">대면 상담에서 서류 준비 안내 수령</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">사업자 위생교육 → 보건증 발급 → 기업은행 개인계좌 사전 개설 요청</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content">3가지 준비 + 예치시스템 PDF 수령 <span class="hl">(영업신고증·사업자등록증은 계약 이후)</span></div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+    </div>
+
+    <!-- ===== STAGE 3 입지 ===== -->
+    <div class="col">
+      <div class="col-header">03 입지<span class="col-desc">부동산 확정 · 인테리어 착공</span></div>
+
+      <div class="card" data-modal="modal-3-1">
+        <div class="card-tag-row"><span class="card-num">3-1</span><span class="card-badges"><span class="card-badge actor">점주·개설팀</span></span></div>
+        <div class="card-title">부동산 매물 확인 (7대 기준)</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">운영에 적합한 매장을 <span class="em">7대 기준</span>으로 걸러 본사가 1차 검증</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">점주가 공인중개사 통해 후보 매물 확보</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">3개 매물 정리 → 본사 1차 확인 → 필요시 실측·간단 도면으로 판단 보조</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content">보증금·월세·사진/영상 기준 <span class="hl">4~5개 후보로 압축</span></div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+
+      <div class="card" data-modal="modal-3-2">
+        <div class="card-tag-row"><span class="card-num">3-2</span><span class="card-badges"><span class="card-badge actor">개설팀·인테리어팀</span></span></div>
+        <div class="card-title">가계약 → 실측·도면 → 인테리어 계약</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">매장을 확정하고 <span class="em">도면·시공 일정·본계약</span>을 동기화</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">1차 선정 완료 + 가계약금 진행</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">인테리어팀 실측·도면 작성 → 착공 일정 맞춰 부동산 본계약·잔금 → 인테리어 계약</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content">도면 확정 + <span class="hl">인테리어 계약(40/40/20)</span> 체결</div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+
+      <div class="card" data-modal="modal-3-3">
+        <div class="card-tag-row"><span class="card-num">3-3</span><span class="card-badges"><span class="card-badge actor">인테리어팀</span></span></div>
+        <div class="card-title">인테리어 시공</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">확정 도면대로 매장을 <span class="em">시공·기물입고·준공청소</span>까지 완성</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">도면 확정 + 인테리어 착수금 납부</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">시공 진행 → 기물 입고 → 준공청소 (도면·일정 소통은 개설팀↔점주)</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content"><span class="hl">배달 17일 / 홀 28일</span> (주말 포함) 내 준공 완료</div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+    </div>
+
+    <!-- ===== STAGE 4 계약 ===== -->
+    <div class="col">
+      <div class="col-header">04 계약<span class="col-desc">가맹계약 체결</span></div>
+
+      <div class="card gate" data-modal="modal-4-1">
+        <div class="card-tag-row"><span class="card-num">4-1</span><span class="card-badges"><span class="card-badge gate">계약 게이트</span><span class="card-badge actor">영업팀</span></span></div>
+        <div class="card-title">가맹계약 체결 &amp; 후속 수립</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">법정 숙려기간을 지켜 <span class="em">가맹계약을 체결</span>하고 매출·교육 일정을 확정</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">정보공개서·계약서 제공 후 14일 경과 + 월·목 도래</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">14일 경과 확인 → 계약서 작성(월·목) → 예상매출액 제공 → 교육·오픈일정 확인</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content">가맹계약 체결 + <span class="hl">기업은행 가맹비·교육비 예치 확인</span></div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+    </div>
+
+    <!-- ===== STAGE 5 준비 ===== -->
+    <div class="col">
+      <div class="col-header">05 준비<span class="col-desc">교육 · 거래처/플랫폼 셋팅</span></div>
+
+      <div class="card" data-modal="modal-5-1">
+        <div class="card-tag-row"><span class="card-num">5-1</span><span class="card-badges"><span class="card-badge actor">브랜드별 사업팀</span></span></div>
+        <div class="card-title">가맹교육</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">레시피·운영·동선을 교육해 <span class="em">개점 운영 역량</span>을 확보</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">인테리어 진행 중 교육 일정 조율</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">본점 교육 → 레시피·배달플랫폼 가이드 제공 → 홀 동선 프로세스 확립 → 셋팅 지원</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content"><span class="hl">배달 4+1일 / 홀 4+2+4일</span> 교육·셋팅 지원 + 점주 평가표 작성</div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+
+      <div class="card" data-modal="modal-5-2">
+        <div class="card-tag-row"><span class="card-num">5-2</span><span class="card-badges"><span class="card-badge actor">개설팀</span></span></div>
+        <div class="card-title">거래처 계정 &amp; 플랫폼 셋팅</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">발주·배달·정산 인프라를 <span class="em">개점 전 모두 활성화</span></div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">가맹계약 체결 후 본사에 4개 파일 제출 완료</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">본사 4개 파일 제출 → 협력사 배포 → 발주·배달앱·자사앱·아이필립 계정 생성 → 프로모션 서명</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content">9개 거래처·플랫폼 <span class="hl">계정·셋팅 전부 완료</span></div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+    </div>
+
+    <!-- ===== STAGE 6 오픈 ===== -->
+    <div class="col">
+      <div class="col-header">06 오픈<span class="col-desc">오픈 셋팅 · 영업 개시</span></div>
+
+      <div class="card dday" data-modal="modal-6-1">
+        <div class="card-tag-row"><span class="card-num">6-1</span><span class="card-badges"><span class="card-badge dday">D-day</span><span class="card-badge actor">개설팀</span></span></div>
+        <div class="card-title">가맹점 오픈 일정</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">매장 유형별 <span class="em">고정 요일</span>에 맞춰 오픈일을 확정</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">인테리어 준공 + 교육·셋팅 진행 상황 확인</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">매장 유형 판정 → 배달형 월요일 / 홀형 목요일 오픈일 배정</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content"><span class="hl">오픈 D-day 확정</span> (배달형 월~목 조정 가능)</div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+
+      <div class="card" data-modal="modal-6-2">
+        <div class="card-tag-row"><span class="card-num">6-2</span><span class="card-badges"><span class="card-badge actor">브랜드 사업팀</span></span></div>
+        <div class="card-title">오픈 주차 셋팅 &amp; 동선 확립</div>
+        <div class="field"><div class="field-label"><span class="dot"></span>목적</div><div class="field-content">주간 사이클대로 <span class="em">발주·입고·셋팅</span> 후 오픈하고 동선을 안정화</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>트리거</div><div class="field-content">오픈 D-day 확정 (홀형: 오픈 주 월요일)</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>핵심액션</div><div class="field-content">배달형(화·수 발주→목 배송→금토일 정리) / 홀형(월 발주→화 입고→수 셋팅→목 오픈)</div></div>
+        <div class="field"><div class="field-label"><span class="dot"></span>완료기준</div><div class="field-content">오픈 완료 → 동선 정착 → <span class="hl">오픈완료보고서 작성·업무 종료</span></div></div>
+        <span class="card-click-icon">세부 매뉴얼 ›</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer">
+    <div class="footer-box">
+      전체 프로세스 <span class="accent">·</span> 6단계 <span class="accent">/</span> 12 sub-step <span class="accent">·</span> 게이트 2 (1-2 분류 / 4-1 계약) <span class="accent">+</span> D-day 1 (6-1 오픈)
+    </div>
+    <div class="footer-note">
+      <strong>구조 특성</strong> · 분류 게이트(1-2)로 후보를 걸러 깔때기를 만들고, 계약 게이트(4-1)는 정보공개서 14일 + 월·목 규정이라는 법정·운영 제약으로 통제됨 · 인테리어(3-3)와 교육·셋팅(5단계)이 병행되어 전체 리드타임을 단축<br>
+      <strong>전후 프로세스</strong> · 가맹상담 마케팅 → <strong>[가맹개설]</strong> → 가맹점 운영관리 · <strong>연계 매뉴얼</strong> · 부동산 7대 기준표, 인허가 서류 체크리스트, 거래처 셋팅 9종, 오픈 주간 일정표 → 각 카드 모달 참조
+    </div>
+    <div class="bos-watermark">
+      <span class="bos-mark">BOS<sup>™</sup></span>
+      <span class="bos-sep">|</span>
+      <span class="bos-name">Process Diagram</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================ -->
+<!-- MODALS                                       -->
+<!-- ============================================ -->
+
+<!-- ===== MODAL 1-1 ===== -->
+<div class="modal-overlay" id="modal-1-1">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">1-1 · 유입</span>
+        <div class="modal-title">채널별 리드 유입 &amp; 성과 분석</div>
+        <div class="modal-subtitle">다채널 유입을 측정해 채널별 예산을 배분한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">여러 채널에서 창업 상담 리드를 확보하고, 채널별 효율을 측정해 광고 예산을 배분한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">홈페이지·대표전화·외부 광고 채널로 상담 문의가 발생.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">채널별 유입 수집 → 리드 분석 → 5점 유입·대면상담 건수 취합.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">채널별 성과 분석 완료 + 예산 증감액 설정.</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📋</span> 리드 유입 채널 (7종)</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">홈페이지</li>
+          <li class="modal-checklist-item">대표전화</li>
+          <li class="modal-checklist-item">아프니까 사장이다</li>
+          <li class="modal-checklist-item">당근</li>
+          <li class="modal-checklist-item">배달의민족 창업프로모션</li>
+          <li class="modal-checklist-item">메타 (Meta)</li>
+          <li class="modal-checklist-item">마이프차</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📊</span> 성과 분석 절차</div>
+        <ul class="modal-bullets">
+          <li>채널별 리드 분석</li>
+          <li>총 건수 대비 <strong>5점 유입</strong> 비율 집계</li>
+          <li><strong>대면상담 진행 갯수</strong> 취합</li>
+          <li>분석 결과로 <strong>채널별 예산 증감액 설정</strong></li>
+        </ul>
+        <div class="modal-note tip"><span class="label">📌 원칙:</span> 유입 수가 아니라 <strong>5점 유입·대면상담 전환</strong>을 기준으로 채널 효율을 판단해 예산을 재배분한다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 1-2 ===== -->
+<div class="modal-overlay" id="modal-1-2">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">1-2 · 유입 (게이트)</span>
+        <div class="modal-title">1차 유선상담 · 1/3/5점 분류</div>
+        <div class="modal-subtitle">상담 의향을 점수화해 진행 후보와 보류 후보를 가른다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">상담 의향·적격도를 점수화해 진행 후보와 보류 후보를 분리한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">유입된 리드에 1차 유선 연결.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">개설 가능지역 상담 → 인근 양도양수 매장 소개 → 1/3/5점 분류.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">점수 분류 완료 · 3점 이상은 3개월 후 재접촉으로 등록.</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📋</span> 1차 상담 진행 항목</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">개설 가능지역에 대한 상담</li>
+          <li class="modal-checklist-item">인근 양도양수(인수) 매장 소개</li>
+          <li class="modal-checklist-item">의향·적격도 기준 1 / 3 / 5점 분류</li>
+          <li class="modal-checklist-item">3점 이상 후보는 3개월 후 재연락하여 브랜드 소개</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">🎯</span> 유입 점수 기준 (1 / 3 / 5점)</div>
+        <table class="modal-table">
+          <thead><tr><th>점수</th><th>정의</th><th>처리</th></tr></thead>
+          <tbody>
+            <tr><td class="label">1점</td><td>잘못 걸었거나 전화를 바로 끊는 경우</td><td>제외</td></tr>
+            <tr><td class="label">3점</td><td>실제 문의는 했으나 단순 샵인샵 개설 희망 또는 단순 문의</td><td>3개월 후 재접촉</td></tr>
+            <tr><td class="label">5점</td><td>적극적인 문의로 상담이 이루어진 예비창업자</td><td>대면상담 진행</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📐</span> 출점 반경 기준</div>
+        <table class="modal-table">
+          <thead><tr><th>구분</th><th>기준</th></tr></thead>
+          <tbody>
+            <tr><td class="label">전 예비 영업지역</td><td>모든 예비 영업지역 — 매장 반경 500m 단위 계약</td></tr>
+            <tr><td class="label">샵인샵 개설 조건</td><td>매장 반경 3km 내 20,000세대 이하 지역</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">💰</span> 신규 계약 비용 (2026.06 기준)</div>
+        <table class="modal-table">
+          <thead><tr><th>유형</th><th>가맹비</th><th>교육비</th><th>계약이행보증금</th></tr></thead>
+          <tbody>
+            <tr><td class="label">신규 (정상)</td><td>770만원</td><td>330만원</td><td>0원 (220만원 면제)</td></tr>
+            <tr><td class="label">샵인샵 (50% 할인)</td><td>385만원</td><td>165만원</td><td>0원 (220만원 면제)</td></tr>
+            <tr><td class="label">양도양수</td><td>440만원</td><td>330만원</td><td>0원 (220만원 면제)</td></tr>
+            <tr><td class="label">신규 할인스킴</td><td>440만원 (330만원 할인)</td><td>330만원</td><td>면제 (220만원)</td></tr>
+          </tbody>
+        </table>
+        <div class="modal-note tip"><span class="label">📌 할인스킴:</span> <strong>'아사' 카페 할인혜택 글</strong>을 보고 문의한 분에 해당 (2026.06 기준).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 2-1 ===== -->
+<div class="modal-overlay" id="modal-2-1">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">2-1 · 상담</span>
+        <div class="modal-title">본사 대면 상담 &amp; 법정문서 제공</div>
+        <div class="modal-subtitle">사업성을 설명하고 14일 숙려기간을 개시한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">사업성·비용·입지 기준을 설명하고, 법정 문서를 제공해 14일 숙려기간을 개시한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">유선상담 통과 후보가 본사 방문.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">브로셔·순수익·상권·부동산 기준·가맹비 설명 → 법정문서 제공 → 예치시스템 안내.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">법정 3종 문서 제공 완료(제공일 = 14일 기산 시작).</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📋</span> 대면 상담 제공 항목</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">창업 브로셔 제공</li>
+          <li class="modal-checklist-item">매장 운영 순수익 설명</li>
+          <li class="modal-checklist-item">상권 설명</li>
+          <li class="modal-checklist-item">부동산 입지 &amp; 매물 구하는 기준 설명</li>
+          <li class="modal-checklist-item">섹터 설정 — 해당 지역 내에서 구해야 함을 안내</li>
+          <li class="modal-checklist-item">가맹비·교육비 설명</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📄</span> 법정 제공 문서 (3종)</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">정보공개서</li>
+          <li class="modal-checklist-item">가맹계약서</li>
+          <li class="modal-checklist-item">인근가맹점현황 문서</li>
+        </ul>
+        <div class="modal-note warning"><span class="label">⚠ 14일 규정:</span> 위 문서 <strong>제공 후 14일이 지나야</strong> 가맹계약 체결이 가능하다. 제공일을 반드시 기록해 둔다.</div>
+      </div>
+
+      <div class="modal-note tip"><span class="label">📌 안내:</span> 가맹비·교육비는 <strong>기업은행 예치시스템</strong>을 통해 예치하도록 안내한다.</div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">🔀</span> 인테리어 시공 방식 결정</div>
+        <table class="modal-table">
+          <thead><tr><th>방식</th><th>본사 인테리어팀 도면 작성</th></tr></thead>
+          <tbody>
+            <tr><td class="label">본사 의뢰</td><td>본사 인테리어팀이 도면 작성·시공 진행</td></tr>
+            <tr><td class="label">자체 시공</td><td>본사 인테리어팀 도면 미작성 (점주 자체 진행)</td></tr>
+          </tbody>
+        </table>
+        <div class="modal-note"><span class="label">참고:</span> 상담 시 <strong>자체시공 / 본사의뢰</strong> 여부를 결정하며, 이 선택이 본사 인테리어팀의 <strong>도면 작성·실측 여부</strong>(3-1·3-2)를 좌우한다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 2-2 ===== -->
+<div class="modal-overlay" id="modal-2-2">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">2-2 · 상담</span>
+        <div class="modal-title">인허가 서류 준비 (계약 전)</div>
+        <div class="modal-subtitle">계약 전 가능한 위생교육·보건증·계좌를 사전 확보한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">계약 전에 준비 가능한 위생교육·보건증·계좌를 사전 확보한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">대면 상담에서 서류 준비 안내를 수령.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">사업자 위생교육 → 보건증 발급 → 기업은행 개인계좌 사전 개설 요청.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">3가지 준비 완료 + 예치시스템 PDF 수령 (영업신고증·사업자등록증은 계약 이후).</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📋</span> 계약 전 준비 (3가지)</div>
+
+        <div class="modal-subheading">1. 사업자 위생교육</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">외식중앙회 검색 후 방문교육 (대표자)</li>
+          <li class="modal-checklist-item sub">식품위생관리책임자 지정 및 양식 작성 후 교육 진행</li>
+        </ul>
+
+        <div class="modal-subheading">2. 보건증 발급</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">보건소 또는 내과 방문</li>
+        </ul>
+
+        <div class="modal-subheading">3. 기업은행 개인계좌 사전 개설</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">기업은행 개인계좌 사전 개설 요청</li>
+        </ul>
+      </div>
+
+      <div class="modal-note tip"><span class="label">📌 배포:</span> <strong>기업은행 가맹금 예치시스템 PDF 자료</strong>를 점주에게 배포한다.</div>
+
+      <div class="modal-note"><span class="label">참고:</span> <strong>영업신고증·사업자등록증</strong> 발급 및 사업자통장·카드 신청은 <strong>가맹계약(4-1) 이후 안내사항</strong>으로 진행한다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 3-1 ===== -->
+<div class="modal-overlay" id="modal-3-1">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">3-1 · 입지</span>
+        <div class="modal-title">부동산 매물 확인 (7대 기준)</div>
+        <div class="modal-subtitle">7대 기준으로 거른 매물을 본사가 1차 검증한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">운영에 적합한 매장을 7대 기준으로 걸러 본사가 1차 검증한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">점주가 공인중개사를 통해 후보 매물을 확보.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">3개 매물 정리 → 본사 1차 확인 → 필요시 실측·간단 도면 작성.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">보증금·월세·사진/영상 기준 4~5개 후보로 압축.</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📐</span> 부동산 7대 기준</div>
+        <table class="modal-table">
+          <thead><tr><th>#</th><th>기준</th></tr></thead>
+          <tbody>
+            <tr><td class="label">1. 용도</td><td>2종 근린생활시설 (상가용으로 되어 있는지)</td></tr>
+            <tr><td class="label">2. 면적·구조</td><td><strong>배달형</strong> — 10~18평 · 직사각형 구조가 동선 짜기에 용이<br><strong>홀형</strong> — 최소 20평 이상 (구조 무관)</td></tr>
+            <tr><td class="label">3. 층고</td><td>높은 것을 선호</td></tr>
+            <tr><td class="label">4. 도시가스</td><td>사용 가능 여부 · 가스용량 Qmax 6 이상이 좋음</td></tr>
+            <tr><td class="label">5. 가건물</td><td>가건물 여부 확인 (없는 것이 좋음)</td></tr>
+            <tr><td class="label">6. 전기</td><td>5kw 이상(10kw면 충분) · 부족 시 증설</td></tr>
+            <tr><td class="label">7. 자료</td><td>보증금/월세 + 매장 사진·동영상 → 4~5개로 추려 제출</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">⚙️</span> 본사 1차 확인</div>
+        <ul class="modal-bullets">
+          <li>공인중개사 통해 <strong>3개 매물 정도로 정리</strong>되면 본사 인원이 1차 확인</li>
+          <li>필요에 따라 실측을 진행하고 <strong>간단한 도면을 작성</strong>해 점주의 판단을 보조
+            <ul>
+              <li>홀매장이거나 점주가 고민을 많이 하는 경우 → 인테리어팀에서 실측</li>
+              <li><strong>자체시공</strong>하는 경우 → 인테리어팀 <strong>실측 미진행</strong></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 3-2 ===== -->
+<div class="modal-overlay" id="modal-3-2">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">3-2 · 입지</span>
+        <div class="modal-title">가계약 → 실측·도면 → 인테리어 계약</div>
+        <div class="modal-subtitle">매장 확정과 도면·본계약·시공 일정을 동기화한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">매장을 확정하고 도면·시공 일정·부동산 본계약을 동기화한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">1차 선정 완료 + 가계약금 진행.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">인테리어팀 실측·도면 → 착공 일정 맞춰 부동산 본계약·잔금 → 인테리어 계약.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">도면 확정 + 인테리어 계약(40/40/20) 체결.</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">⚙️</span> 진행 절차</div>
+        <ul class="modal-bullets">
+          <li>1차 선정 완료 + 가계약금 진행 시 <strong>인테리어팀이 실측</strong> 진행</li>
+          <li>인테리어 도면 작성
+            <ul>
+              <li>도면·일정 관련 소통은 <strong>개설팀 ↔ 점주</strong> 간에 진행</li>
+              <li>인테리어팀은 <strong>도면 작성과 시공에만 집중</strong></li>
+            </ul>
+          </li>
+          <li>인테리어 착공 일정에 맞춰 <strong>부동산 본계약 / 잔금 납부 완료</strong></li>
+          <li>도면 확정 후 <strong>점주 ↔ 인생푸드</strong> 간 인테리어 계약서 작성 — <strong>모두싸인 전자계약</strong> (경영지원팀에서 전자서명 진행)</li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">💰</span> 인테리어 대금 구조</div>
+        <table class="modal-table">
+          <thead><tr><th>구분</th><th>비율</th></tr></thead>
+          <tbody>
+            <tr><td class="label">착수금</td><td>40%</td></tr>
+            <tr><td class="label">중도금</td><td>40%</td></tr>
+            <tr><td class="label">잔금</td><td>20%</td></tr>
+          </tbody>
+        </table>
+        <div class="modal-note"><span class="label">참고:</span> 대금은 <strong>점주에게 입금 요청 후 경영지원팀이 확인</strong>한다.</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">🔀</span> 자체(별도) 시공의 경우</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">점주가 <strong>인테리어 일정을 본사에 공유</strong> — 교육일정·오픈일정 수립을 위함</li>
+          <li class="modal-checklist-item">본사가 점주에게 <strong>인익스테리어 렌더링 파일</strong> 전달</li>
+          <li class="modal-checklist-item">본사가 점주에게 <strong>간판 렌더링 파일</strong> 전달</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 3-3 ===== -->
+<div class="modal-overlay" id="modal-3-3">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">3-3 · 입지</span>
+        <div class="modal-title">인테리어 시공</div>
+        <div class="modal-subtitle">도면대로 시공·기물입고·준공청소까지 완성한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">확정 도면대로 매장을 시공·기물입고·준공청소까지 완성한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">도면 확정 + 인테리어 착수금 납부.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">시공 → 기물 입고 → 준공청소. 도면·일정 소통은 개설팀↔점주.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">유형별 소요일 내 준공 완료.</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📅</span> 매장 유형별 시공 기간</div>
+        <table class="modal-table">
+          <thead><tr><th>매장 유형</th><th>소요 기간</th><th>포함 범위</th></tr></thead>
+          <tbody>
+            <tr><td class="label">배달매장</td><td>주말 포함 17일</td><td>기물입고 + 준공청소</td></tr>
+            <tr><td class="label">홀매장</td><td>주말 포함 28일</td><td>기물입고 + 준공청소</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">🛠️</span> 배달매장 시공 일정표 (17일 기준)</div>
+        <table class="modal-table">
+          <thead><tr><th>공정</th><th>시공 일정 (일차 · 날짜)</th></tr></thead>
+          <tbody>
+            <tr><td class="label">철거공사</td><td>1일차(6/8) 철거 → 폐기물 반출(5·13·17일차)</td></tr>
+            <tr><td class="label">목공사</td><td>3~4일차(6/10~11) 내부 목공사</td></tr>
+            <tr><td class="label">전기·조명</td><td>2일차 사전배관 → 4일차 입선 → 13일차 간선 → 14일차 마감</td></tr>
+            <tr><td class="label">설비공사</td><td>4일차(6/11) 설비</td></tr>
+            <tr><td class="label">방수공사</td><td>4일차 방수 → 5~6일차 양생</td></tr>
+            <tr><td class="label">조적·미장</td><td>4일차 조적 → 5일차 방통</td></tr>
+            <tr><td class="label">도장공사</td><td>3일차 섭외 → 9~10일차(6/16~17) 시공</td></tr>
+            <tr><td class="label">타일공사</td><td>3일차 섭외 · 4일차 물량산출 → 10일차(6/17) 시공</td></tr>
+            <tr><td class="label">닥트공사</td><td>3일차 의뢰 → 13일차(6/20) 후드</td></tr>
+            <tr><td class="label">주방기구</td><td>16일차(6/23) 입고</td></tr>
+            <tr><td class="label">가스설치</td><td>2~3일차 섭외/안내 → 16~17일차 배관</td></tr>
+            <tr><td class="label">에어컨공사</td><td>13일차(6/20) 설치</td></tr>
+            <tr><td class="label">준공청소</td><td>16~17일차(6/23~24) 청소</td></tr>
+            <tr><td class="label">OPEN준비</td><td>17일차(6/24) 오픈준비</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-note tip"><span class="label">📌 역할 분리:</span> 인테리어팀은 <strong>도면 작성과 시공에만 집중</strong>하고, 점주와의 도면·일정 소통은 개설팀이 전담한다.</div>
+      <div class="modal-note"><span class="label">📌 간판:</span> 외부 간판 시안은 <strong>본사 담당자 확정 후</strong> 진행한다.</div>
+      <div class="modal-note warning"><span class="label">⚠ 변경 가능:</span> 착공·시공일은 <strong>날씨 및 행정, 추가 공사 협의</strong>에 따라 조정될 수 있다 (공사기간 변경 가능).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 4-1 ===== -->
+<div class="modal-overlay" id="modal-4-1">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">4-1 · 계약 (게이트)</span>
+        <div class="modal-title">가맹계약 체결 &amp; 후속 수립</div>
+        <div class="modal-subtitle">숙려기간을 지켜 계약하고 매출·교육 일정을 확정한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">법정 숙려기간을 지켜 가맹계약을 체결하고 매출·교육 일정을 확정한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">정보공개서·계약서 제공 후 14일 경과 + 월·목 도래.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">14일 경과 확인 → 계약서 작성 → 예상매출액 산정서 제공 → 교육일정 수립.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">가맹계약 체결 + 기업은행 가맹비·교육비 예치 확인.</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📋</span> 계약 전 확인</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">정보공개서·가맹계약서 제공 후 14일 경과 여부 확인</li>
+          <li class="modal-checklist-item">기업은행 가맹비·교육비 예치 확인 <strong>(경영지원팀 협조)</strong></li>
+        </ul>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">⚙️</span> 계약 진행 &amp; 후속</div>
+        <ul class="modal-bullets">
+          <li>가맹계약서 작성 — <strong>영업팀</strong>이 <strong>모두싸인</strong> 전자계약으로 진행</li>
+          <li><strong>예상매출액 산정서</strong> 작성하여 점주에게 제공</li>
+          <li>가맹계약 진행하며 <strong>가맹교육 일정 수립</strong></li>
+          <li><strong>오픈 일정</strong>도 이 시점에 함께 확인·기재 (정식 확정은 6-1 단계)</li>
+        </ul>
+      </div>
+
+      <div class="modal-note warning"><span class="label">⚠ 게이트 규정:</span> 계약서 작성은 <strong>매주 월·목에만</strong> 진행하며, <strong>문서 제공 후 14일 경과</strong>가 선행 조건이다. 두 조건이 모두 충족돼야 계약이 가능하다.</div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📄</span> 계약 이후 안내사항 (인허가 서류)</div>
+
+        <div class="modal-subheading">영업신고증</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">상호: '인생아구찜 xx점'</li>
+          <li class="modal-checklist-item sub">필요서류: 임대차계약서 · 보건증 · 위생교육수료증 · 신분증</li>
+        </ul>
+
+        <div class="modal-subheading">사업자등록증</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">상호: '인생아구찜 xx점'</li>
+          <li class="modal-checklist-item sub">지참: 영업신고증 · 임대차계약서 · 신분증</li>
+        </ul>
+
+        <div class="modal-subheading">사업자등록증 발급 후</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">은행에서 사업자통장 · 사업자카드(신용카드 추천) · 주류카드 신청</li>
+        </ul>
+
+        <div class="modal-note warning"><span class="label">⚠ 누락 주의:</span> 사업자등록증 신청 시 <strong>주류판매신고는 필수</strong>다. 누락 시 주류 취급이 불가하므로 반드시 함께 신고한다.</div>
+        <div class="modal-note"><span class="label">참고:</span> 발급 완료 후 본사 제출(사업자등록증·영업신고증·통장사본·신분증사본 4종)은 <strong>5-2 단계</strong>에서 진행한다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 5-1 ===== -->
+<div class="modal-overlay" id="modal-5-1">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">5-1 · 준비</span>
+        <div class="modal-title">가맹교육</div>
+        <div class="modal-subtitle">레시피·운영·동선을 교육해 개점 역량을 확보한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">레시피·운영·동선을 교육해 개점 운영 역량을 확보한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">인테리어 진행 중 교육 일정을 조율.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">본점 교육 → 레시피·배달플랫폼 가이드 제공 → 홀 동선 확립 → 셋팅 지원.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">유형별 교육·셋팅 지원 완료 (사업팀 진행).</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📅</span> 매장 유형별 교육 일정</div>
+        <table class="modal-table">
+          <thead><tr><th>매장 유형</th><th>교육 구성</th></tr></thead>
+          <tbody>
+            <tr><td class="label">배달매장</td><td>인생아구찜 본점 4일 교육 + 오픈 당일 1일 셋팅 지원</td></tr>
+            <tr><td class="label">홀매장</td><td>본점 4일 + 해당매장 셋팅준비 2일 + 오픈 후 4일 셋팅 지원</td></tr>
+          </tbody>
+        </table>
+        <div class="modal-note"><span class="label">참고:</span> 교육은 <strong>브랜드별 사업팀</strong>에서 진행하며, 인테리어 진행과 병행해 일정을 조율한다.</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📝</span> 교육 수료 평가</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">교육 종료 후 <strong>점주 평가표</strong> 작성</li>
+          <li class="modal-checklist-item">평가 결과로 오픈 준비도(운영 역량) 판단</li>
+        </ul>
+        <div class="modal-note warning"><span class="label">⚠ 추가 기입 필요:</span> 점주 평가표의 <strong>세부 평가 항목·작성 가이드라인</strong>을 알려주시면 체크리스트/표로 정확히 반영하겠습니다.</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📋</span> 교육 제공 내용</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">레시피 제공</li>
+          <li class="modal-checklist-item">배달플랫폼 가이드라인 제공</li>
+          <li class="modal-checklist-item">홀 동선 프로세스 확립</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 5-2 ===== -->
+<div class="modal-overlay" id="modal-5-2">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">5-2 · 준비</span>
+        <div class="modal-title">거래처 계정 &amp; 플랫폼 셋팅</div>
+        <div class="modal-subtitle">발주·배달·정산 인프라를 개점 전 모두 활성화한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">발주·배달·정산 인프라를 개점 전에 모두 활성화한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">가맹계약 체결 후 본사에 4개 파일 제출.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">사업자등록증 협력사 배포 → 각 계정 생성 → 프로모션 서명·자동이체 신청.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">9개 거래처·플랫폼 계정·셋팅 전부 완료.</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📤</span> 본사 제출 서류 (가맹계약 이후 · 4종)</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">사업자등록증</li>
+          <li class="modal-checklist-item">영업신고증</li>
+          <li class="modal-checklist-item">통장 사본</li>
+          <li class="modal-checklist-item">신분증 사본 (주민번호 뒷자리 가림)</li>
+        </ul>
+        <div class="modal-note"><span class="label">참고:</span> 영업신고증·사업자등록증 발급 후 <strong>가맹계약 체결 이후</strong> 본사 담당자에게 위 4개 파일을 제출한다.</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📋</span> 거래처·플랫폼 셋팅 (9종)</div>
+        <ul class="modal-checklist">
+          <li class="modal-checklist-item">사업자등록증 협력사 배포</li>
+          <li class="modal-checklist-item">발주고 계정 생성 및 외식업 계정 전달</li>
+          <li class="modal-checklist-item">복지카드 · 배민 · 요기요 프로모션 서명</li>
+          <li class="modal-checklist-item">CMS 자동이체 신청</li>
+          <li class="modal-checklist-item">오픈 화환 발주</li>
+          <li class="modal-checklist-item">즐거운 모바일 쿠폰 발급</li>
+          <li class="modal-checklist-item">인생아구찜 자사앱 계정 생성 및 공유</li>
+          <li class="modal-checklist-item">배민 · 요기요 · 쿠팡이츠 배달앱 세팅</li>
+          <li class="modal-checklist-item">아이필립 계정 생성 및 공유</li>
+        </ul>
+      </div>
+
+      <div class="modal-note tip"><span class="label">📌 선행 조건:</span> 모든 계정 생성·배포는 <strong>4개 파일 제출(가맹계약 이후)</strong>이 전제다. 서류 발급(2-2)·계약(4-1)이 늦어지면 이 단계 전체가 지연된다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 6-1 ===== -->
+<div class="modal-overlay" id="modal-6-1">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">6-1 · 오픈 (D-day)</span>
+        <div class="modal-title">가맹점 오픈 일정</div>
+        <div class="modal-subtitle">매장 유형별 고정 요일에 맞춰 오픈일을 확정한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">매장 유형별 고정 요일에 맞춰 오픈일을 확정한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">인테리어 준공 + 교육·셋팅 진행 상황 확인.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">매장 유형 판정 → 배달형 월요일 / 홀형 목요일 배정.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">오픈 D-day 확정.</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📅</span> 매장 유형별 오픈 요일</div>
+        <table class="modal-table">
+          <thead><tr><th>매장 유형</th><th>오픈 요일</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td class="label">배달형</td><td>매주 월요일</td><td>필요에 따라 월~목 조정 가능</td></tr>
+            <tr><td class="label">홀형</td><td>매주 목요일</td><td>월 발주 → 목 오픈 주간 사이클</td></tr>
+          </tbody>
+        </table>
+        <div class="modal-note"><span class="label">참고:</span> 오픈 일정은 <strong>가맹계약(4-1) 시점에 1차 확인</strong>하고, 본 단계에서 최종 확정한다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL 6-2 ===== -->
+<div class="modal-overlay" id="modal-6-2">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-header-info">
+        <span class="modal-stage-tag">6-2 · 오픈</span>
+        <div class="modal-title">오픈 주차 셋팅 &amp; 동선 확립</div>
+        <div class="modal-subtitle">주간 사이클대로 셋팅·오픈 후 동선을 안정화한다</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-criteria">
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>목적</div><div class="modal-criterion-content">주간 사이클대로 발주·입고·셋팅 후 오픈하고 동선을 안정화한다.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>트리거</div><div class="modal-criterion-content">오픈 D-day 확정 (홀형: 오픈 주 월요일 시작).</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>핵심액션</div><div class="modal-criterion-content">월 발주 → 화 입고·정리 → 수 포스기·동선 셋팅 → 목 오픈.</div></div>
+        <div class="modal-criterion"><div class="modal-criterion-label"><span class="dot"></span>완료기준</div><div class="modal-criterion-content">오픈 완료 → 동선 정착 → 오픈완료보고서 작성·업무 종료.</div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">🛵</span> 배달형 오픈 주차 셋팅</div>
+        <table class="modal-table">
+          <thead><tr><th>요일</th><th>작업</th></tr></thead>
+          <tbody>
+            <tr><td class="label">화·수</td><td>초도물품 발주</td></tr>
+            <tr><td class="label">목</td><td>모든 물품 배송 완료</td></tr>
+            <tr><td class="label">금·토·일</td><td>매장 비품 정리 · 오픈에 필요한 내용 안내<br><span style="color:var(--text-muted)">(가맹점주가 오픈 가이드라인에 맞추어 자체적으로 진행)</span></td></tr>
+            <tr><td class="label">월</td><td>가맹점 매장 오픈</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">📅</span> 홀형(매장형) 오픈 주간 사이클</div>
+        <table class="modal-table">
+          <thead><tr><th>요일</th><th>작업</th></tr></thead>
+          <tbody>
+            <tr><td class="label">월</td><td>발주</td></tr>
+            <tr><td class="label">화</td><td>초도물품 입고 · 물품 정리</td></tr>
+            <tr><td class="label">수</td><td>포스기 셋팅 · 동선 최종 셋팅</td></tr>
+            <tr><td class="label">목</td><td>오픈</td></tr>
+            <tr><td class="label">금·토·일</td><td>오픈 이후 동선 잡는 과정</td></tr>
+          </tbody>
+        </table>
+        <div class="modal-note"><span class="label">참고:</span> <strong>홀형(매장형)</strong>은 화요일~일요일 사이클을 기반으로 <strong>본사 브랜드 사업팀이 담당</strong>한다. (월요일 발주는 점주).</div>
+      </div>
+
+      <div class="modal-note"><span class="label">참고:</span> <strong>매장형(홀형)</strong>은 위 홀형 주간 사이클을 그대로 진행하고, <strong>배달형</strong>은 상단의 별도 셋팅 흐름(화·수 발주 → 목 배송 → 금·토·일 정리)을 따른다.</div>
+
+      <div class="modal-section">
+        <div class="modal-section-title"><span class="icon">🏁</span> 오픈 진행 &amp; 종료</div>
+        <ul class="modal-bullets">
+          <li>가맹점 오픈은 <strong>브랜드 사업팀</strong>에서 진행</li>
+          <li>오픈 이후 <strong>오픈완료보고서</strong>를 작성하여 업무 종료</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) { modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  }
+  function closeModal() {
+    document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.card[data-modal]').forEach(card => {
+    card.addEventListener('click', () => { openModal(card.getAttribute('data-modal')); });
+  });
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', closeModal);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>
